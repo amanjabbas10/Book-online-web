@@ -9,9 +9,14 @@ import English from "./component/english";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
 function App() {
+  const basename =
+    import.meta.env.BASE_URL === "/"
+      ? "/"
+      : import.meta.env.BASE_URL.replace(/\/$/, "");
+
   return (
     <div>
-      <Router>
+      <Router basename={basename}>
         <Routes>
           <Route path="/" element={<Book />} />
           <Route path="/LOGIN2" element={<Login2 />} />
